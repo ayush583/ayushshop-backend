@@ -1,0 +1,85 @@
+# AyushShop - Full Stack eCommerce Application
+
+A full-stack eCommerce web application built with **React** (frontend) and **FastAPI** (backend).
+
+## Features
+- JWT Authentication (Register / Login / Logout)
+- Product listing with search and category filter
+- Product detail page with quantity selector
+- Shopping cart (add, update, remove items)
+- Order checkout and order history
+- Admin panel (add, edit, delete products + view orders)
+- Role-based access control (Admin / User)
+
+## Tech Stack
+
+### Backend
+- FastAPI (Python)
+- SQLAlchemy ORM
+- SQLite Database
+- JWT Authentication (python-jose)
+- Password hashing (passlib + bcrypt)
+
+### Frontend
+- React 19 + Vite
+- React Router v6
+- Axios (API calls)
+- Tailwind CSS (styling)
+- Context API (global auth state)
+
+## Project Structure
+```
+ecommerce-backend/
+├── app/
+│   ├── routers/        # auth, products, cart, orders
+│   ├── models.py       # SQLAlchemy models
+│   ├── schemas.py      # Pydantic schemas
+│   ├── auth.py         # JWT logic
+│   └── database.py     # DB connection
+└── main.py
+
+ecommerce-frontend/
+└── src/
+    ├── api/            # Axios instance
+    ├── context/        # Auth context
+    ├── components/     # Navbar, ProductCard
+    └── pages/          # Home, Login, Register, Cart, Admin
+```
+
+## Setup & Run
+
+### Backend
+```bash
+cd ecommerce-backend
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn main:app --reload
+```
+API runs at: http://localhost:8000
+Swagger docs: http://localhost:8000/docs
+
+### Frontend
+```bash
+cd ecommerce-frontend
+npm install
+npm run dev
+```
+App runs at: http://localhost:5173
+
+## API Endpoints
+
+| Method | Endpoint | Description | Auth |
+|--------|----------|-------------|------|
+| POST | /auth/register | Register user | No |
+| POST | /auth/login | Login + get token | No |
+| GET | /products/ | List products (search/filter) | No |
+| POST | /products/ | Add product | Admin |
+| PUT | /products/{id} | Update product | Admin |
+| DELETE | /products/{id} | Delete product | Admin |
+| GET | /cart/ | Get user cart | Yes |
+| POST | /cart/add | Add to cart | Yes |
+| PUT | /cart/update/{id} | Update quantity | Yes |
+| DELETE | /cart/remove/{id} | Remove item | Yes |
+| POST | /orders/checkout | Place order | Yes |
+| GET | /orders/my-orders | Order history | Yes |
